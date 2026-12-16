@@ -104,7 +104,7 @@
             </div>
             <form method="POST" action="{{ route('logout') }}" class="px-4 pt-3 border-t border-[#242424]">
                 @csrf
-                <button type="submit" class="w-full flex items-center justify-center gap-2.5 px-3 py-2 text-[12.5px] font-medium text-white bg-[#E85B64] border border-[#E85B64] rounded-[2px] hover:bg-[#D14A53] hover:border-[#D14A53] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E85B64]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#171717] transition cursor-pointer">
+                <button type="submit" class="w-full flex items-center justify-center gap-2.5 px-3 py-2 text-[12.5px] font-medium text-[#E85B64] bg-[#E85B64]/15 border border-[#E85B64] rounded-[2px] hover:bg-[#E85B64]/30 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E85B64]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#171717] transition cursor-pointer">
                     <x-ui.icon name="log-out" class="w-4 h-4" /><span>Keluar</span>
                 </button>
             </form>
