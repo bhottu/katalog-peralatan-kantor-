@@ -1,31 +1,32 @@
-@extends('layouts.app')
-@section('title', 'Masuk')
-@section('content')
-<div class="row justify-content-center pt-5">
-    <div class="col-12 col-sm-10 col-md-6 col-lg-4">
-        <div class="card p-4">
-            <div class="text-center mb-3">
-                <i class="bi bi-box-seam text-primary" style="font-size:2.5rem"></i>
-                <h4 class="mt-2 mb-0">Katalog Peralatan</h4>
-                <small class="text-muted">Silakan masuk untuk melanjutkan</small>
-            </div>
-            <form method="POST" action="{{ route('login') }}" novalidate>
+@extends('layouts.base')
+@section('title', 'Masuk - Katalog Peralatan')
+@section('body')
+<div class="flex-1 flex items-center justify-center px-4 py-10 bg-[#0B0B0B]">
+    <div class="w-full max-w-sm">
+        <div class="flex flex-col items-center mb-6">
+            <span class="w-11 h-11 bg-[#0089E8] rounded-[2px] flex items-center justify-center mb-3"><x-ui.icon name="package" class="w-6 h-6 text-white" /></span>
+            <div class="font-semibold text-lg tracking-tight">Katalog<span class="text-[#0089E8]">Peralatan</span></div>
+            <div class="text-xs text-[#777777] mt-0.5">Silakan masuk untuk melanjutkan</div>
+        </div>
+        <div class="ops-panel p-5">
+            <form method="POST" action="{{ route('login') }}" novalidate class="space-y-4">
                 @csrf
-                <div class="mb-3">
-                    <label class="form-label" for="email">Email</label>
-                    <input type="email" id="email" name="email" value="{{ old('email') }}"
-                           class="form-control @error('email') is-invalid @enderror" autofocus>
-                    @error('email')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                <div>
+                    <label class="ops-label" for="email">Email</label>
+                    <input type="email" id="email" name="email" value="{{ old('email') }}" autofocus autocomplete="username"
+                           class="ops-input w-full @error('email') is-invalid @enderror">
+                    @error('email')<div class="ops-error">{{ $message }}</div>@enderror
                 </div>
-                <div class="mb-3">
-                    <label class="form-label" for="password">Password</label>
-                    <input type="password" id="password" name="password"
-                           class="form-control @error('password') is-invalid @enderror">
-                    @error('password')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                <div>
+                    <label class="ops-label" for="password">Password</label>
+                    <input type="password" id="password" name="password" autocomplete="current-password"
+                           class="ops-input w-full @error('password') is-invalid @enderror">
+                    @error('password')<div class="ops-error">{{ $message }}</div>@enderror
                 </div>
-                <button class="btn btn-primary w-100">Masuk</button>
+                <button class="ops-btn ops-btn-primary w-full">Masuk</button>
             </form>
         </div>
+        <p class="text-center text-[11px] text-[#5C5C5C] mt-4">Tes Programmer Laravel &middot; CV Digital Digdaya Multi Solusi</p>
     </div>
 </div>
 @endsection

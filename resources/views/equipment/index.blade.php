@@ -1,39 +1,40 @@
 @extends('layouts.app')
-@section('title', 'Daftar Peralatan')
-@section('content')
+@section('title', 'Daftar Peralatan - Katalog Peralatan')
+@section('page_title', 'Daftar Peralatan Kantor')
 @php($isAdmin = auth()->user()->role === 'admin')
-<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-    <h4 class="mb-0">Daftar Peralatan Kantor</h4>
+@section('page_actions')
+    <button type="button" id="reload" class="ops-btn ops-btn-secondary ops-btn-sm" title="Muat ulang data"><x-ui.icon name="refresh-cw" class="w-3.5 h-3.5" /> Muat ulang</button>
     @if ($isAdmin)
-        <a href="{{ route('equipment.create') }}" class="btn btn-primary"><i class="bi bi-plus-lg"></i> Tambah Peralatan</a>
+        <a href="{{ route('equipment.create') }}" class="ops-btn ops-btn-primary ops-btn-sm"><x-ui.icon name="plus" class="w-3.5 h-3.5" /> Tambah Peralatan</a>
     @endif
-</div>
+@endsection
 
-<div class="card">
-    <div class="table-responsive">
-        <table class="table table-hover align-middle mb-0">
+@section('content')
+<x-ui.panel title="Data Peralatan" :padded="false" :headerIcon="true">
+    <div class="overflow-x-auto">
+        <table class="ops-table">
             <thead>
-                <tr><th class="ps-3">Kode</th><th>Nama</th><th>Kategori</th><th>Status</th>@if ($isAdmin)<th class="text-end pe-3">Aksi</th>@endif</tr>
+                <tr><th>Kode</th><th>Nama</th><th>Kategori</th><th>Status</th>@if ($isAdmin)<th class="text-right">Aksi</th>@endif</tr>
             </thead>
             <tbody id="rows"></tbody>
         </table>
     </div>
-    <div id="state" class="text-center text-muted py-5">
-        <div class="spinner-border spinner-border-sm me-2"></div> Memuat data...
-    </div>
-</div>
+    <div id="state" class="text-center text-[#777777] text-[13px] py-10"></div>
+</x-ui.panel>
 
 @if ($isAdmin)
-<div class="modal fade" id="deleteModal" tabindex="-1">
-    <div class="modal-dialog modal-dialog-centered">
-        <form method="POST" id="deleteForm" class="modal-content">
+<div x-data="{ open: false, name: '', url: '' }"
+     @confirm-delete.window="name = $event.detail.name; url = $event.detail.url; open = true"
+     @keydown.escape.window="open = false">
+    <div x-show="open" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70" @click.self="open = false">
+        <form method="POST" :action="url" class="ops-panel bg-[#1F1F1F] w-full max-w-md shadow-xl">
             @csrf @method('DELETE')
-            <div class="modal-header"><h5 class="modal-title">Konfirmasi Hapus</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
-            <div class="modal-body">Yakin ingin menghapus <strong id="deleteName"></strong>? Tindakan ini tidak dapat dibatalkan.</div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Batal</button>
-                <button class="btn btn-danger">Ya, Hapus</button>
+            <div class="ops-panel-header"><h2 class="ops-panel-title">Konfirmasi Hapus</h2>
+                <button type="button" @click="open = false" class="text-[#777777] hover:text-[#E8E8E8]"><x-ui.icon name="x" class="w-4 h-4" /></button></div>
+            <div class="p-4 text-[13px] text-[#D4D4D4]">Yakin ingin menghapus <strong class="text-white" x-text="name"></strong>? Tindakan ini tidak dapat dibatalkan.</div>
+            <div class="px-4 pb-4 flex justify-end gap-2">
+                <button type="button" @click="open = false" class="ops-btn ops-btn-secondary ops-btn-sm">Batal</button>
+                <button class="ops-btn ops-btn-danger ops-btn-sm">Ya, Hapus</button>
             </div>
         </form>
     </div>
@@ -49,37 +50,34 @@ const state = document.getElementById('state');
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 function showError(msg) {
-    state.className = 'text-center py-5';
-    state.innerHTML = `<div class="text-danger mb-2"><i class="bi bi-exclamation-triangle"></i> ${esc(msg)}</div>
-        <button class="btn btn-sm btn-outline-primary" onclick="load()">Coba lagi</button>`;
+    state.innerHTML = `<div class="text-[#E85B64] mb-3">${esc(msg)}</div>
+        <button class="ops-btn ops-btn-secondary ops-btn-sm" onclick="load()">Coba lagi</button>`;
 }
 
 async function load() {
     rows.innerHTML = '';
-    state.className = 'text-center text-muted py-5';
-    state.innerHTML = '<div class="spinner-border spinner-border-sm me-2"></div> Memuat data...';
+    state.classList.remove('hidden');
+    state.textContent = 'Memuat data...';
     try {
         const res = await fetch(@json(route('api.equipment')), {
             headers: { 'Accept': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
             credentials: 'same-origin',
         });
         if (res.status === 401) { window.location = @json(route('login')); return; }
-        if (!res.ok) throw new Error('Server mengembalikan status ' + res.status);
+        if (!res.ok) throw new Error('Server mengembalikan status ' + res.status + '.');
         const { data } = await res.json();
-        if (!data.length) {
-            state.innerHTML = '<i class="bi bi-inbox fs-1 d-block"></i>Belum ada data peralatan.';
-            return;
-        }
-        state.className = 'd-none';
+        if (!data.length) { state.textContent = 'Belum ada data peralatan.'; return; }
+        state.classList.add('hidden');
         rows.innerHTML = data.map(e => `
             <tr>
-                <td class="ps-3 fw-semibold">${esc(e.code)}</td>
+                <td class="font-medium font-mono text-[12px]">${esc(e.code)}</td>
                 <td>${esc(e.name)}</td>
-                <td>${esc(e.category)}</td>
-                <td><span class="badge ${e.is_active ? 'bg-success' : 'bg-secondary'}">${e.is_active ? 'Aktif' : 'Nonaktif'}</span></td>
-                ${isAdmin ? `<td class="text-end pe-3 text-nowrap">
-                    <a class="btn btn-sm btn-outline-primary" href="${esc(e.edit_url)}"><i class="bi bi-pencil"></i> Ubah</a>
-                    <button class="btn btn-sm btn-outline-danger" data-url="${esc(e.delete_url)}" data-name="${esc(e.name)}"><i class="bi bi-trash"></i> Hapus</button>
+                <td class="text-[#A3A3A3]">${esc(e.category)}</td>
+                <td><span class="inline-flex items-center px-2 py-0.5 rounded-[2px] border text-[11px] font-medium ${e.is_active
+                    ? 'bg-[#69D6D0]/10 text-[#69D6D0] border-[#69D6D0]/35' : 'bg-[#292929] text-[#A3A3A3] border-[#383838]'}">${e.is_active ? 'Aktif' : 'Nonaktif'}</span></td>
+                ${isAdmin ? `<td class="text-right whitespace-nowrap">
+                    <a class="ops-btn ops-btn-secondary ops-btn-sm" href="${esc(e.edit_url)}">Ubah</a>
+                    <button type="button" class="ops-btn ops-btn-danger ops-btn-sm" data-url="${esc(e.delete_url)}" data-name="${esc(e.name)}">Hapus</button>
                 </td>` : ''}
             </tr>`).join('');
     } catch (err) {
@@ -87,16 +85,11 @@ async function load() {
     }
 }
 
-if (isAdmin) {
-    const modal = new bootstrap.Modal(document.getElementById('deleteModal'));
-    rows.addEventListener('click', ev => {
-        const btn = ev.target.closest('button[data-url]');
-        if (!btn) return;
-        document.getElementById('deleteForm').action = btn.dataset.url;
-        document.getElementById('deleteName').textContent = btn.dataset.name;
-        modal.show();
-    });
-}
+rows.addEventListener('click', ev => {
+    const btn = ev.target.closest('button[data-url]');
+    if (btn) window.dispatchEvent(new CustomEvent('confirm-delete', { detail: { url: btn.dataset.url, name: btn.dataset.name } }));
+});
+document.getElementById('reload').addEventListener('click', load);
 load();
 </script>
 @endpush

@@ -25,7 +25,7 @@ class AuthController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect()->intended(route('equipment.index'));
+        return redirect()->intended(route('dashboard'));
     }
 
     public function logout(Request $request)
@@ -37,3 +37,4 @@ class AuthController extends Controller
         return redirect()->route('login');
     }
 }
+

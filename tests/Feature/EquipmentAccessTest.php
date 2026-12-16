@@ -75,4 +75,27 @@ class EquipmentAccessTest extends TestCase
         $this->actingAs($this->viewer())->getJson('/api/equipment')
             ->assertOk()->assertJsonPath('data.0.code', 'LAP-001');
     }
+
+    public function test_dashboard_pages_render_for_both_roles(): void
+    {
+        $this->item();
+        foreach ([$this->admin(), $this->viewer()] as $user) {
+            foreach (['/dashboard', '/equipment', '/profile', '/settings'] as $url) {
+                $this->actingAs($user)->get($url)->assertOk();
+            }
+        }
+        $this->actingAs($this->viewer())->get('/equipment/create')->assertForbidden();
+        $this->actingAs($this->admin())->get('/equipment/create')->assertOk();
+    }
+
+    public function test_user_can_update_profile_and_password(): void
+    {
+        $user = $this->viewer();
+        $this->actingAs($user)->put('/profile', ['name' => 'Nama Baru'])->assertSessionHasNoErrors();
+        $this->assertSame('Nama Baru', $user->fresh()->name);
+
+        $this->actingAs($user)->put('/settings/password', [
+            'current_password' => 'password', 'password' => 'rahasia123', 'password_confirmation' => 'rahasia123',
+        ])->assertSessionHasNoErrors();
+    }
 }
