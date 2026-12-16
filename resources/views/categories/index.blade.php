@@ -16,13 +16,13 @@
             <tbody>
                 @forelse ($categories as $c)
                     <tr>
-                        <td class="text-[#777777] tabular-nums">{{ $loop->iteration }}</td>
+                        <td class="text-t4 tabular-nums">{{ $loop->iteration }}</td>
                         <td class="font-medium">{{ $c->name }}</td>
                         <td class="text-right tabular-nums">{{ $c->equipment_count }}</td>
-                        <td class="text-[#A3A3A3] whitespace-nowrap">{{ $c->created_at?->format('d M Y') }}</td>
+                        <td class="text-t3 whitespace-nowrap">{{ $c->created_at?->format('d M Y') }}</td>
                     </tr>
                 @empty
-                    <tr><td colspan="4" class="text-center text-[#777777] py-8">Belum ada kategori.</td></tr>
+                    <tr><td colspan="4" class="text-center text-t4 py-8">Belum ada kategori.</td></tr>
                 @endforelse
             </tbody>
         </table>
@@ -34,12 +34,12 @@
      @open-category.window="open = true; $nextTick(() => $refs.name.focus())"
      @keydown.escape.window="open = false">
     <div x-show="open" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70" @click.self="open = false">
-        <form method="POST" action="{{ route('categories.store') }}" novalidate class="ops-panel bg-[#1F1F1F] w-full max-w-md shadow-xl">
+        <form method="POST" action="{{ route('categories.store') }}" novalidate class="ops-panel bg-pop w-full max-w-md shadow-xl">
             @csrf
             <div class="ops-panel-header"><h2 class="ops-panel-title">Tambah Kategori</h2>
-                <button type="button" @click="open = false" aria-label="Tutup" class="text-[#777777] hover:text-[#E8E8E8]"><x-ui.icon name="x" class="w-4 h-4" /></button></div>
+                <button type="button" @click="open = false" aria-label="Tutup" class="text-t4 hover:text-t1"><x-ui.icon name="x" class="w-4 h-4" /></button></div>
             <div class="p-4">
-                <label class="ops-label" for="category_name">Nama Kategori <span class="text-[#E85B64]">*</span></label>
+                <label class="ops-label" for="category_name">Nama Kategori <span class="text-danger">*</span></label>
                 <input id="category_name" name="name" x-ref="name" maxlength="255" value="{{ old('name') }}"
                        class="ops-input w-full @error('name') is-invalid @enderror">
                 @error('name')<div class="ops-error">{{ $message }}</div>@enderror

@@ -10,10 +10,10 @@
 @section('content')
 @php
     $kpis = [
-        ['Total Peralatan', $total, 'package', '#0089E8'],
-        ['Aktif', $active, 'check-circle', '#69D6D0'],
-        ['Nonaktif', $inactive, 'x-circle', '#E85B64'],
-        ['Kategori', $categoryCount, 'layers', '#A98BEA'],
+        ['Total Peralatan', $total, 'package', 'brand'],
+        ['Aktif', $active, 'check-circle', 'ok'],
+        ['Nonaktif', $inactive, 'x-circle', 'danger'],
+        ['Kategori', $categoryCount, 'layers', 'purple'],
     ];
 @endphp
 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-4">
@@ -23,7 +23,7 @@
                 <div class="ops-kpi-value">{{ $value }}</div>
                 <div class="ops-kpi-label mt-1.5">{{ $label }}</div>
             </div>
-            <span class="w-9 h-9 rounded-[2px] flex items-center justify-center" style="background: {{ $color }}22; color: {{ $color }}">
+            <span class="w-9 h-9 rounded-[2px] flex items-center justify-center" style="background: rgb(var(--c-{{ $color }}) / .14); color: rgb(var(--c-{{ $color }}))">
                 <x-ui.icon :name="$icon" class="w-4.5 h-4.5" />
             </span>
         </div>
@@ -37,22 +37,22 @@
             @forelse ($perCategory as $c)
                 <div>
                     <div class="flex justify-between text-xs mb-1">
-                        <span class="text-[#E8E8E8]">{{ $c->name }}</span>
-                        <span class="text-[#A3A3A3] tabular-nums">{{ $c->equipment_count }}</span>
+                        <span class="text-t1">{{ $c->name }}</span>
+                        <span class="text-t3 tabular-nums">{{ $c->equipment_count }}</span>
                     </div>
-                    <div class="h-1.5 bg-[#171717] rounded-[1px]">
-                        <div class="h-1.5 bg-[#0089E8] rounded-[1px]" style="width: {{ round($c->equipment_count / $max * 100) }}%"></div>
+                    <div class="h-1.5 bg-side rounded-[1px]">
+                        <div class="h-1.5 bg-brand rounded-[1px]" style="width: {{ round($c->equipment_count / $max * 100) }}%"></div>
                     </div>
                 </div>
             @empty
-                <div class="text-xs text-[#777777] text-center py-4">Belum ada kategori.</div>
+                <div class="text-xs text-t4 text-center py-4">Belum ada kategori.</div>
             @endforelse
         </div>
     </x-ui.panel>
 
     <x-ui.panel title="Peralatan Terbaru" :padded="false" :headerIcon="true" class="xl:col-span-2">
         <x-slot:actions>
-            <a href="{{ route('equipment.index') }}" class="text-xs text-[#0089E8] hover:underline">Lihat semua</a>
+            <a href="{{ route('equipment.index') }}" class="text-xs text-brand hover:underline">Lihat semua</a>
         </x-slot:actions>
         <div class="overflow-x-auto">
             <table class="ops-table">
@@ -62,11 +62,11 @@
                         <tr>
                             <td class="font-medium font-mono text-[12px]">{{ $e->code }}</td>
                             <td>{{ $e->name }}</td>
-                            <td class="text-[#A3A3A3]">{{ $e->category->name }}</td>
+                            <td class="text-t3">{{ $e->category->name }}</td>
                             <td><x-ui.badge :variant="$e->is_active ? 'success' : 'neutral'">{{ $e->is_active ? 'Aktif' : 'Nonaktif' }}</x-ui.badge></td>
                         </tr>
                     @empty
-                        <tr><td colspan="4" class="text-center text-[#777777] py-6">Belum ada data peralatan.</td></tr>
+                        <tr><td colspan="4" class="text-center text-t4 py-6">Belum ada data peralatan.</td></tr>
                     @endforelse
                 </tbody>
             </table>

@@ -14,55 +14,57 @@
 @endphp
 
 <!-- Topbar -->
-<header class="bg-[#0B0B0B] border-b border-[#262626] h-12 px-3 sm:px-4 flex items-center justify-between sticky top-0 z-40 shrink-0">
+<header class="bg-topbar border-b border-line h-12 px-3 sm:px-4 flex items-center justify-between sticky top-0 z-40 shrink-0">
     <div class="flex items-center gap-2 sm:gap-3 min-w-0">
         <button @click="sidebarOpen = !sidebarOpen" type="button" aria-label="Menu"
-                class="lg:hidden inline-flex h-10 w-10 items-center justify-center text-[#A3A3A3] hover:text-[#E8E8E8] hover:bg-[#1B1B1B] rounded-[2px]">
+                class="lg:hidden inline-flex h-10 w-10 items-center justify-center text-t3 hover:text-t1 hover:bg-base rounded-[2px]">
             <x-ui.icon name="menu" class="w-4 h-4" />
         </button>
-        <a href="{{ route('dashboard') }}" class="flex items-center gap-2.5 text-[#E8E8E8] hover:text-white shrink-0">
-            <span class="w-7 h-7 bg-[#0089E8] rounded-[2px] flex items-center justify-center"><x-ui.icon name="package" class="w-4 h-4 text-white" /></span>
-            <span class="font-semibold tracking-tight text-[14px]">Katalog<span class="text-[#0089E8]">Peralatan</span></span>
-            <span class="hidden sm:inline text-[10px] font-medium uppercase tracking-wider px-1.5 py-0.5 bg-[#1B1B1B] border border-[#383838] text-[#0089E8] rounded-[2px]">Kantor</span>
+        <a href="{{ route('dashboard') }}" class="flex items-center gap-2.5 text-t1 hover:text-t1 shrink-0">
+            <span class="w-7 h-7 bg-brand rounded-[2px] flex items-center justify-center"><x-ui.icon name="package" class="w-4 h-4 text-white" /></span>
+            <span class="font-semibold tracking-tight text-[14px]">Katalog<span class="text-brand">Peralatan</span></span>
+            <span class="hidden sm:inline text-[10px] font-medium uppercase tracking-wider px-1.5 py-0.5 bg-base border border-line2 text-brand rounded-[2px]">Kantor</span>
         </a>
     </div>
 
     <div class="flex items-center gap-3 sm:gap-4 text-xs">
         <a href="{{ route('api.equipment') }}" target="_blank" rel="noopener"
-           class="hidden sm:inline-flex items-center gap-1.5 px-2 py-1 bg-[#171717] border border-[#2D2D2D] rounded-[2px] text-[11px] text-[#A3A3A3] hover:text-[#E8E8E8]">
-            <span class="w-1.5 h-1.5 rounded-full bg-[#69D6D0]"></span><span>API JSON</span>
+           class="hidden sm:inline-flex items-center gap-1.5 px-2 py-1 bg-side border border-line rounded-[2px] text-[11px] text-t3 hover:text-t1">
+            <span class="w-1.5 h-1.5 rounded-full bg-ok"></span><span>API JSON</span>
         </a>
+
+        <x-theme-toggle />
 
         <!-- Profile dropdown -->
         <div class="relative" @click.outside="profileOpen = false">
             <button @click="profileOpen = !profileOpen" type="button" :aria-expanded="profileOpen.toString()" aria-haspopup="menu"
-                    class="flex items-center gap-2 px-1.5 py-1 rounded-[2px] text-[#A3A3A3] hover:text-[#E8E8E8] hover:bg-[#171717] transition cursor-pointer">
-                <span class="w-6 h-6 rounded-full border border-[#5C5C5C] flex items-center justify-center text-[10px] font-medium text-[#E8E8E8] shrink-0">{{ strtoupper(mb_substr($user->name, 0, 2)) }}</span>
-                <span class="hidden sm:inline text-[12px] text-[#E8E8E8] truncate max-w-[160px]">{{ $user->name }}</span>
-                <span class="hidden md:inline px-1.5 py-0.5 bg-[#242424] border border-[#383838] text-[10px] text-[#A3A3A3] rounded-[2px]">{{ $roleLabel }}</span>
-                <x-ui.icon name="chevron-down" class="w-3.5 h-3.5 text-[#777777]" />
+                    class="flex items-center gap-2 px-1.5 py-1 rounded-[2px] text-t3 hover:text-t1 hover:bg-side transition cursor-pointer">
+                <span class="w-6 h-6 rounded-full border border-t5 flex items-center justify-center text-[10px] font-medium text-t1 shrink-0">{{ strtoupper(mb_substr($user->name, 0, 2)) }}</span>
+                <span class="hidden sm:inline text-[12px] text-t1 truncate max-w-[160px]">{{ $user->name }}</span>
+                <span class="hidden md:inline px-1.5 py-0.5 bg-panel border border-line2 text-[10px] text-t3 rounded-[2px]">{{ $roleLabel }}</span>
+                <x-ui.icon name="chevron-down" class="w-3.5 h-3.5 text-t4" />
             </button>
             <div x-show="profileOpen" x-cloak role="menu"
-                 class="absolute right-0 mt-1.5 w-60 bg-[#1F1F1F] border border-[#383838] rounded-[2px] shadow-xl z-50 py-1 text-[12.5px]">
-                <div class="px-3.5 py-2 border-b border-[#2D2D2D]">
-                    <div class="text-[#E8E8E8] font-medium truncate">{{ $user->name }}</div>
-                    <div class="text-[11px] text-[#8E8E8E] truncate">{{ $user->email }}</div>
+                 class="absolute right-0 mt-1.5 w-60 bg-pop border border-line2 rounded-[2px] shadow-xl z-50 py-1 text-[12.5px]">
+                <div class="px-3.5 py-2 border-b border-line">
+                    <div class="text-t1 font-medium truncate">{{ $user->name }}</div>
+                    <div class="text-[11px] text-t4 truncate">{{ $user->email }}</div>
                 </div>
-                <a href="{{ route('profile.index') }}" role="menuitem" class="flex items-center gap-2.5 px-3.5 py-2 text-[#D4D4D4] hover:bg-[#2B2B2B] hover:text-white transition">
-                    <x-ui.icon name="user" class="w-3.5 h-3.5 text-[#A3A3A3]" /><span>Profil Saya</span>
+                <a href="{{ route('profile.index') }}" role="menuitem" class="flex items-center gap-2.5 px-3.5 py-2 text-t2 hover:bg-hov hover:text-t1 transition">
+                    <x-ui.icon name="user" class="w-3.5 h-3.5 text-t3" /><span>Profil Saya</span>
                 </a>
-                <a href="{{ route('settings.index') }}" role="menuitem" class="flex items-center gap-2.5 px-3.5 py-2 text-[#D4D4D4] hover:bg-[#2B2B2B] hover:text-white transition">
-                    <x-ui.icon name="settings" class="w-3.5 h-3.5 text-[#A3A3A3]" /><span>Pengaturan</span>
+                <a href="{{ route('settings.index') }}" role="menuitem" class="flex items-center gap-2.5 px-3.5 py-2 text-t2 hover:bg-hov hover:text-t1 transition">
+                    <x-ui.icon name="settings" class="w-3.5 h-3.5 text-t3" /><span>Pengaturan</span>
                 </a>
-                <a href="{{ route('api.equipment') }}" target="_blank" role="menuitem" class="flex items-center gap-2.5 px-3.5 py-2 text-[#D4D4D4] hover:bg-[#2B2B2B] hover:text-white transition">
-                    <x-ui.icon name="file-code-2" class="w-3.5 h-3.5 text-[#A3A3A3]" /><span>Endpoint API</span>
+                <a href="{{ route('api.equipment') }}" target="_blank" role="menuitem" class="flex items-center gap-2.5 px-3.5 py-2 text-t2 hover:bg-hov hover:text-t1 transition">
+                    <x-ui.icon name="file-code-2" class="w-3.5 h-3.5 text-t3" /><span>Endpoint API</span>
                 </a>
-                <a href="{{ route('dashboard') }}" role="menuitem" class="flex items-center gap-2.5 px-3.5 py-2 text-[#69D6D0] hover:bg-[#2B2B2B] transition border-t border-[#2D2D2D]">
+                <a href="{{ route('dashboard') }}" role="menuitem" class="flex items-center gap-2.5 px-3.5 py-2 text-ok hover:bg-hov transition border-t border-line">
                     <x-ui.icon name="layout-dashboard" class="w-3.5 h-3.5" /><span>Dashboard</span>
                 </a>
-                <form method="POST" action="{{ route('logout') }}" class="border-t border-[#2D2D2D] mt-1 pt-1">
+                <form method="POST" action="{{ route('logout') }}" class="border-t border-line mt-1 pt-1">
                     @csrf
-                    <button type="submit" role="menuitem" class="w-full flex items-center gap-2.5 px-3.5 py-2 text-[#E85B64] hover:bg-[#2B2B2B] transition cursor-pointer">
+                    <button type="submit" role="menuitem" class="w-full flex items-center gap-2.5 px-3.5 py-2 text-danger hover:bg-hov transition cursor-pointer">
                         <x-ui.icon name="log-out" class="w-3.5 h-3.5" /><span>Keluar</span>
                     </button>
                 </form>
@@ -76,12 +78,12 @@
 
     <!-- Sidebar -->
     <aside :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'"
-           class="fixed lg:sticky top-12 left-0 h-[calc(100dvh-3rem)] z-30 w-[232px] bg-[#171717] border-r border-[#262626] flex flex-col transition-transform duration-150 shrink-0">
-        <div class="h-10 px-4 flex items-center justify-between border-b border-[#242424] shrink-0">
-            <div class="flex items-center gap-2 text-[12px] text-[#A3A3A3]">
-                <x-ui.icon name="menu" class="w-3.5 h-3.5 text-[#0089E8]" /><span>Menu</span>
+           class="fixed lg:sticky top-12 left-0 h-[calc(100dvh-3rem)] z-30 w-[232px] bg-side border-r border-line flex flex-col transition-transform duration-150 shrink-0">
+        <div class="h-10 px-4 flex items-center justify-between border-b border-panel shrink-0">
+            <div class="flex items-center gap-2 text-[12px] text-t3">
+                <x-ui.icon name="menu" class="w-3.5 h-3.5 text-brand" /><span>Menu</span>
             </div>
-            <button @click="sidebarOpen = false" type="button" aria-label="Tutup" class="lg:hidden text-[#777777] hover:text-[#E8E8E8]">
+            <button @click="sidebarOpen = false" type="button" aria-label="Tutup" class="lg:hidden text-t4 hover:text-t1">
                 <x-ui.icon name="x" class="w-4 h-4" />
             </button>
         </div>
@@ -90,21 +92,21 @@
             @foreach ($nav as $item)
                 @php $active = request()->routeIs($item['match']); @endphp
                 <a href="{{ route($item['route']) }}"
-                   class="flex items-center gap-2.5 pl-4 pr-2 py-2.5 transition {{ $active ? 'bg-[#0089E8] text-white font-medium' : 'text-[#A3A3A3] hover:bg-[#242424] hover:text-[#E8E8E8]' }}">
-                    <x-ui.icon :name="$item['icon']" class="w-4 h-4 shrink-0 {{ $active ? 'text-white' : 'text-[#8E8E8E]' }}" />
+                   class="flex items-center gap-2.5 pl-4 pr-2 py-2.5 transition {{ $active ? 'bg-brand text-white font-medium' : 'text-t3 hover:bg-panel hover:text-t1' }}">
+                    <x-ui.icon :name="$item['icon']" class="w-4 h-4 shrink-0 {{ $active ? 'text-white' : 'text-t4' }}" />
                     <span class="truncate">{{ $item['label'] }}</span>
                 </a>
             @endforeach
         </nav>
 
-        <div class="shrink-0 border-t border-[#262626] pt-2 pb-2 text-[12px] bg-[#171717]">
-            <div class="px-4 pb-2 flex items-center gap-2 text-[11px] text-[#777777]">
+        <div class="shrink-0 border-t border-line pt-2 pb-2 text-[12px] bg-side">
+            <div class="px-4 pb-2 flex items-center gap-2 text-[11px] text-t4">
                 <x-ui.icon name="shield-check" class="w-3.5 h-3.5" />
-                <span>Peran: <span class="text-[#A3A3A3]">{{ $roleLabel }}</span></span>
+                <span>Peran: <span class="text-t3">{{ $roleLabel }}</span></span>
             </div>
-            <form method="POST" action="{{ route('logout') }}" class="px-4 pt-3 border-t border-[#242424]">
+            <form method="POST" action="{{ route('logout') }}" class="px-4 pt-3 border-t border-panel">
                 @csrf
-                <button type="submit" class="w-full flex items-center justify-center gap-2.5 px-3 py-2 text-[12.5px] font-medium text-[#E85B64] bg-[#E85B64]/15 border border-[#E85B64] rounded-[2px] hover:bg-[#E85B64]/30 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E85B64]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#171717] transition cursor-pointer">
+                <button type="submit" class="w-full flex items-center justify-center gap-2.5 px-3 py-2 text-[12.5px] font-medium text-danger bg-danger/15 border border-danger rounded-[2px] hover:bg-danger/30 focus:outline-none focus-visible:ring-2 focus-visible:ring-danger/60 focus-visible:ring-offset-2 focus-visible:ring-offset-side transition cursor-pointer">
                     <x-ui.icon name="log-out" class="w-4 h-4" /><span>Keluar</span>
                 </button>
             </form>
@@ -115,24 +117,24 @@
     <main class="flex-1 min-w-0 px-4 pt-4 pb-6 sm:px-6 sm:pt-5 overflow-x-hidden">
         <div class="max-w-[1480px] mx-auto">
             <div class="flex flex-wrap items-center justify-between gap-2.5 mb-4">
-                <h1 class="text-[17px] sm:text-[18px] font-normal text-[#E8E8E8] tracking-tight leading-snug">@yield('page_title')</h1>
+                <h1 class="text-[17px] sm:text-[18px] font-normal text-t1 tracking-tight leading-snug">@yield('page_title')</h1>
                 <div class="flex flex-wrap items-center gap-2 shrink-0">@yield('page_actions')</div>
             </div>
 
             @if (session('success'))
-                <div class="mb-4 px-4 py-3 bg-[#242424] border border-[#383838] border-l-2 border-l-[#69D6D0] rounded-[2px] text-[13px] flex items-center justify-between gap-3">
+                <div class="mb-4 px-4 py-3 bg-panel border border-line2 border-l-2 border-l-ok rounded-[2px] text-[13px] flex items-center justify-between gap-3">
                     <span>{{ session('success') }}</span>
-                    <span class="text-[11px] font-medium text-[#69D6D0] uppercase tracking-wider shrink-0">OK</span>
+                    <span class="text-[11px] font-medium text-ok uppercase tracking-wider shrink-0">OK</span>
                 </div>
             @endif
             @if (session('error'))
-                <div class="mb-4 px-4 py-3 bg-[#242424] border border-[#383838] border-l-2 border-l-[#E85B64] rounded-[2px] text-[13px] flex items-center justify-between gap-3">
+                <div class="mb-4 px-4 py-3 bg-panel border border-line2 border-l-2 border-l-danger rounded-[2px] text-[13px] flex items-center justify-between gap-3">
                     <span>{{ session('error') }}</span>
-                    <span class="text-[11px] font-medium text-[#E85B64] uppercase tracking-wider shrink-0">Error</span>
+                    <span class="text-[11px] font-medium text-danger uppercase tracking-wider shrink-0">Error</span>
                 </div>
             @endif
             @if ($errors->any() && ! $errors->hasAny(['code','name','category_id','is_active','current_password','password']))
-                <div class="mb-4 px-4 py-3 bg-[#242424] border border-[#383838] border-l-2 border-l-[#E85B64] rounded-[2px] text-xs">
+                <div class="mb-4 px-4 py-3 bg-panel border border-line2 border-l-2 border-l-danger rounded-[2px] text-xs">
                     @foreach ($errors->all() as $err)<div>{{ $err }}</div>@endforeach
                 </div>
             @endif

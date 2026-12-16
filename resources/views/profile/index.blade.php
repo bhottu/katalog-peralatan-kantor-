@@ -22,7 +22,7 @@
                 </div>
                 <div>
                     <label class="ops-label">Terdaftar Sejak</label>
-                    <div class="text-[13px] text-[#E8E8E8]">{{ $user->created_at?->format('d M Y') }}</div>
+                    <div class="text-[13px] text-t1">{{ $user->created_at?->format('d M Y') }}</div>
                 </div>
             </div>
             <button class="ops-btn ops-btn-primary">Simpan Profil</button>

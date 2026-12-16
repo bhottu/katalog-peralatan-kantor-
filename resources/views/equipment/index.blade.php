@@ -19,7 +19,7 @@
             <tbody id="rows"></tbody>
         </table>
     </div>
-    <div id="state" class="text-center text-[#777777] text-[13px] py-10"></div>
+    <div id="state" class="text-center text-t4 text-[13px] py-10"></div>
 </x-ui.panel>
 
 @if ($isAdmin)
@@ -27,11 +27,11 @@
      @confirm-delete.window="name = $event.detail.name; url = $event.detail.url; open = true"
      @keydown.escape.window="open = false">
     <div x-show="open" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70" @click.self="open = false">
-        <form method="POST" :action="url" class="ops-panel bg-[#1F1F1F] w-full max-w-md shadow-xl">
+        <form method="POST" :action="url" class="ops-panel bg-pop w-full max-w-md shadow-xl">
             @csrf @method('DELETE')
             <div class="ops-panel-header"><h2 class="ops-panel-title">Konfirmasi Hapus</h2>
-                <button type="button" @click="open = false" class="text-[#777777] hover:text-[#E8E8E8]"><x-ui.icon name="x" class="w-4 h-4" /></button></div>
-            <div class="p-4 text-[13px] text-[#D4D4D4]">Yakin ingin menghapus <strong class="text-white" x-text="name"></strong>? Tindakan ini tidak dapat dibatalkan.</div>
+                <button type="button" @click="open = false" class="text-t4 hover:text-t1"><x-ui.icon name="x" class="w-4 h-4" /></button></div>
+            <div class="p-4 text-[13px] text-t2">Yakin ingin menghapus <strong class="text-t1" x-text="name"></strong>? Tindakan ini tidak dapat dibatalkan.</div>
             <div class="px-4 pb-4 flex justify-end gap-2">
                 <button type="button" @click="open = false" class="ops-btn ops-btn-secondary ops-btn-sm">Batal</button>
                 <button class="ops-btn ops-btn-danger ops-btn-sm">Ya, Hapus</button>
@@ -50,7 +50,7 @@ const state = document.getElementById('state');
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 function showError(msg) {
-    state.innerHTML = `<div class="text-[#E85B64] mb-3">${esc(msg)}</div>
+    state.innerHTML = `<div class="text-danger mb-3">${esc(msg)}</div>
         <button class="ops-btn ops-btn-secondary ops-btn-sm" onclick="load()">Coba lagi</button>`;
 }
 
@@ -73,9 +73,9 @@ async function load() {
             <tr>
                 <td class="font-medium font-mono text-[12px]">${esc(e.code)}</td>
                 <td>${esc(e.name)}</td>
-                <td class="text-[#A3A3A3]">${esc(e.category)}</td>
+                <td class="text-t3">${esc(e.category)}</td>
                 <td><span class="inline-flex items-center px-2 py-0.5 rounded-[2px] border text-[11px] font-medium ${e.is_active
-                    ? 'bg-[#69D6D0]/10 text-[#69D6D0] border-[#69D6D0]/35' : 'bg-[#292929] text-[#A3A3A3] border-[#383838]'}">${e.is_active ? 'Aktif' : 'Nonaktif'}</span></td>
+                    ? 'bg-ok/10 text-ok border-ok/35' : 'bg-elev text-t3 border-line2'}">${e.is_active ? 'Aktif' : 'Nonaktif'}</span></td>
                 ${isAdmin ? `<td class="text-right whitespace-nowrap">
                     <a class="ops-btn ops-btn-secondary ops-btn-sm" href="${esc(e.edit_url)}">Ubah</a>
                     <button type="button" class="ops-btn ops-btn-danger ops-btn-sm" data-url="${esc(e.delete_url)}" data-name="${esc(e.name)}">Hapus</button>

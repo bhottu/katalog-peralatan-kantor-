@@ -8,8 +8,8 @@
             @php $admin = $user->role === 'admin'; @endphp
             @foreach ([['Melihat daftar peralatan', true], ['Menambah peralatan', $admin], ['Mengubah peralatan', $admin], ['Menghapus peralatan', $admin]] as [$label, $ok])
                 <li class="flex items-center gap-2">
-                    <x-ui.icon :name="$ok ? 'check-circle' : 'x-circle'" class="w-4 h-4 {{ $ok ? 'text-[#69D6D0]' : 'text-[#E85B64]' }}" />
-                    <span class="{{ $ok ? 'text-[#E8E8E8]' : 'text-[#777777]' }}">{{ $label }}</span>
+                    <x-ui.icon :name="$ok ? 'check-circle' : 'x-circle'" class="w-4 h-4 {{ $ok ? 'text-ok' : 'text-danger' }}" />
+                    <span class="{{ $ok ? 'text-t1' : 'text-t4' }}">{{ $label }}</span>
                 </li>
             @endforeach
         </ul>

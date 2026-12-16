@@ -4,12 +4,12 @@
 
 @php
     $classes = match ($variant) {
-        'success', 'high' => 'bg-[#69D6D0]/12 text-[#69D6D0] border-[#69D6D0]/35',
-        'info', 'medium', 'blue' => 'bg-[#0089E8]/15 text-[#52B5FF] border-[#0089E8]/40',
-        'warning', 'low' => 'bg-[#F4A58E]/12 text-[#F4A58E] border-[#F4A58E]/35',
-        'danger', 'very_low', 'unavailable' => 'bg-[#E85B64]/12 text-[#E85B64] border-[#E85B64]/35',
-        'purple' => 'bg-[#A98BEA]/15 text-[#A98BEA] border-[#A98BEA]/35',
-        default => 'bg-[#292929] text-[#A3A3A3] border-[#383838]',
+        'success', 'high' => 'bg-ok/[.12] text-ok border-ok/35',
+        'info', 'medium', 'blue' => 'bg-brand/15 text-info border-brand/40',
+        'warning', 'low' => 'bg-warn/[.12] text-warn border-warn/35',
+        'danger', 'very_low', 'unavailable' => 'bg-danger/[.12] text-danger border-danger/35',
+        'purple' => 'bg-purple/15 text-purple border-purple/35',
+        default => 'bg-elev text-t3 border-line2',
     };
 @endphp
 
