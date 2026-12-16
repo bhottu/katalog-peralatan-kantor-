@@ -1,0 +1,60 @@
+# Katalog Peralatan Kantor (Tes Programmer Laravel)
+
+Laravel 11 + MySQL/MariaDB. Login 2 peran (admin / viewer), CRUD peralatan, REST API JSON (session auth), tampilan Bootstrap 5 responsif.
+
+## Instalasi
+Prasyarat: PHP >= 8.2 (ext: pdo_mysql, mbstring, openssl, fileinfo), Composer, MySQL/MariaDB. Bootstrap dimuat via CDN (perlu internet).
+
+```bash
+composer install
+cp .env.example .env        # Windows: copy .env.example .env
+php artisan key:generate
+```
+
+## Menyiapkan database
+1. Buat database: `CREATE DATABASE katalog_peralatan CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;`
+2. Sesuaikan `DB_USERNAME` / `DB_PASSWORD` di `.env` (default: root, tanpa password).
+3. Jalankan migration + seeder (kategori, akun uji, contoh data):
+```bash
+php artisan migrate --seed
+```
+
+## Menjalankan
+```bash
+php artisan serve
+```
+Buka http://127.0.0.1:8000
+
+## Akun uji
+| Peran  | Email              | Password |
+|--------|--------------------|----------|
+| Admin  | admin@example.com  | password |
+| Viewer | viewer@example.com | password |
+
+Admin: tambah/lihat/ubah/hapus. Viewer: hanya lihat (route tulis dibatasi middleware `admin` di backend -> 403).
+
+## Mencoba API
+`GET /api/equipment` mengembalikan JSON daftar peralatan; hanya untuk pengguna terautentikasi (session). Tanpa login -> `401 {"message":"Unauthenticated."}`.
+
+```bash
+# tanpa login -> 401
+curl -i -H "Accept: application/json" http://127.0.0.1:8000/api/equipment
+
+# dengan login (cookie session + CSRF)
+curl -c c.txt http://127.0.0.1:8000/login -o login.html
+# ambil nilai _token dari login.html, lalu:
+curl -b c.txt -c c.txt -d "_token=TOKEN&email=viewer@example.com&password=password" http://127.0.0.1:8000/login
+curl -b c.txt -H "Accept: application/json" http://127.0.0.1:8000/api/equipment
+```
+Atau cukup login di browser lalu buka http://127.0.0.1:8000/api/equipment. Halaman daftar memuat datanya lewat `fetch()` ke endpoint ini.
+
+## Tes otomatis
+Memakai SQLite in-memory (tidak menyentuh database MySQL).
+```bash
+php artisan test
+```
+Tes: viewer tidak bisa ubah data (403), kode duplikat ditolak, ubah data tanpa ganti kode berhasil, plus API butuh autentikasi.
+
+## Catatan desain
+- Validasi unik kode: `Rule::unique(...)->ignore($equipment->id)` agar update tanpa ganti kode lolos.
+- Kategori disiapkan `CategorySeeder`; kolom `role` pada tabel `users`.
