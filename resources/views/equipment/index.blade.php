@@ -55,6 +55,7 @@ function showError(msg) {
 }
 
 async function load() {
+    setBtnLoading(document.getElementById('reload'), true, 'Memuat...');
     rows.innerHTML = '';
     state.classList.remove('hidden');
     state.textContent = 'Memuat data...';
@@ -82,6 +83,8 @@ async function load() {
             </tr>`).join('');
     } catch (err) {
         showError('Gagal memuat data. ' + err.message);
+    } finally {
+        setBtnLoading(document.getElementById('reload'), false);
     }
 }
 

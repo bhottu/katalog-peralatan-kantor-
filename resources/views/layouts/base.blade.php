@@ -38,12 +38,69 @@
         .ops-table tbody td { padding: .625rem .875rem; height: 44px; border-bottom: 1px solid #2F2F2F; color: #E8E8E8; vertical-align: middle; }
         .ops-table tbody tr:hover { background-color: #303030; }
         .ops-table tbody tr:last-child td { border-bottom: 0; }
+        .ops-btn { position: relative; transition: background-color 120ms, border-color 120ms, color 120ms, transform 90ms, box-shadow 120ms; }
+        .ops-btn:active:not(:disabled):not(.is-loading) { transform: scale(.96); }
+        .ops-btn.is-loading { pointer-events: none; cursor: progress; }
+        .ops-btn.is-loading:disabled { opacity: .75; cursor: progress; }
+        .btn-spinner { width: .9em; height: .9em; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; display: inline-block; flex-shrink: 0; animation: btn-spin .6s linear infinite; }
+        @keyframes btn-spin { to { transform: rotate(360deg); } }
+        .btn-spin-icon svg { animation: btn-spin .8s linear infinite; }
+        @media (prefers-reduced-motion: reduce) { .btn-spinner, .btn-spin-icon svg { animation-duration: 1.6s; } }
     </style>
     @stack('head')
 </head>
 <body class="text-[#E8E8E8] antialiased min-h-screen flex flex-col" x-data="{ sidebarOpen: false, profileOpen: false }"
       @keydown.escape.window="profileOpen = false; sidebarOpen = false">
 @yield('body')
+<script>
+/* Tombol eksekusi: animasi loading + otomatis disable agar tidak terjadi klik ganda (semua halaman). */
+window.setBtnLoading = function (btn, on, text) {
+    if (!btn) return;
+    if (on) {
+        if (btn.classList.contains('is-loading')) return;
+        btn.dataset.origHtml = btn.innerHTML;
+        btn.classList.add('is-loading');
+        btn.setAttribute('aria-busy', 'true');
+        if (btn.tagName === 'BUTTON') btn.disabled = true; else btn.setAttribute('aria-disabled', 'true');
+        const label = text || btn.dataset.loadingText;
+        const spin = '<span class="btn-spinner" aria-hidden="true"></span>';
+        btn.innerHTML = label ? spin + '<span>' + label + '</span>' : spin + btn.innerHTML.replace(/<svg[\s\S]*?<\/svg>/i, '');
+    } else if (btn.classList.contains('is-loading')) {
+        btn.classList.remove('is-loading');
+        btn.removeAttribute('aria-busy'); btn.removeAttribute('aria-disabled');
+        if (btn.tagName === 'BUTTON') btn.disabled = false;
+        if (btn.dataset.origHtml !== undefined) btn.innerHTML = btn.dataset.origHtml;
+    }
+};
+(function () {
+    const defaults = { 'Simpan': 'Menyimpan...', 'Masuk': 'Memproses...', 'Keluar': 'Keluar...', 'Ya, Hapus': 'Menghapus...' };
+    document.addEventListener('submit', function (e) {
+        const form = e.target;
+        if (form.dataset.submitting === '1') { e.preventDefault(); return; }
+        form.dataset.submitting = '1';
+        const btns = form.querySelectorAll('button:not([type=button]), input[type=submit]');
+        btns.forEach(b => {
+            const t = (b.textContent || '').trim();
+            const txt = b.dataset.loadingText || Object.entries(defaults).find(([k]) => t.startsWith(k))?.[1] || 'Memproses...';
+            setBtnLoading(b, true, txt);
+        });
+    }, true);
+    // Tautan bergaya tombol (navigasi): animasi + cegah klik ganda
+    document.addEventListener('click', function (e) {
+        const a = e.target.closest('a.ops-btn[href]');
+        if (!a) return;
+        if (a.classList.contains('is-loading')) { e.preventDefault(); return; }
+        if (a.target === '_blank' || e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return;
+        setBtnLoading(a, true);
+    });
+    // Kembali via tombol Back (bfcache): reset state
+    window.addEventListener('pageshow', function (e) {
+        if (!e.persisted) return;
+        document.querySelectorAll('form[data-submitting]').forEach(f => delete f.dataset.submitting);
+        document.querySelectorAll('.ops-btn.is-loading').forEach(b => setBtnLoading(b, false));
+    });
+})();
+</script>
 @stack('scripts')
 </body>
 </html>
