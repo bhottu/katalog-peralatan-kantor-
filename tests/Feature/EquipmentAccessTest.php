@@ -98,4 +98,48 @@ class EquipmentAccessTest extends TestCase
             'current_password' => 'password', 'password' => 'rahasia123', 'password_confirmation' => 'rahasia123',
         ])->assertSessionHasNoErrors();
     }
+
+    public function test_admin_can_add_category_and_both_roles_can_list(): void
+    {
+        $this->actingAs($this->admin())->post('/categories', ['name' => 'Kendaraan'])
+            ->assertSessionHasNoErrors()->assertRedirect(route('categories.index'));
+        $this->assertDatabaseHas('categories', ['name' => 'Kendaraan']);
+
+        foreach ([$this->admin(), $this->viewer()] as $user) {
+            $this->actingAs($user)->get('/categories')->assertOk()->assertSee('Kendaraan');
+        }
+    }
+
+    public function test_category_name_is_required_and_unique(): void
+    {
+        $admin = $this->admin();
+        Category::create(['name' => 'Elektronik']);
+
+        $this->actingAs($admin)->post('/categories', ['name' => ''])->assertSessionHasErrors('name');
+        $this->actingAs($admin)->post('/categories', ['name' => 'Elektronik'])->assertSessionHasErrors('name');
+        $this->assertDatabaseCount('categories', 1);
+    }
+
+    public function test_viewer_cannot_add_category_via_direct_request(): void
+    {
+        $this->actingAs($this->viewer())->post('/categories', ['name' => 'Ilegal'])->assertForbidden();
+        $this->assertDatabaseMissing('categories', ['name' => 'Ilegal']);
+    }
+
+    public function test_sidebar_has_no_add_equipment_or_profile_menu(): void
+    {
+        $html = $this->actingAs($this->admin())->get('/dashboard')->getContent();
+        preg_match('#<aside.*?</aside>#s', $html, $m);
+        $sidebar = $m[0] ?? '';
+        $this->assertStringContainsString('Kategori', $sidebar);
+        $this->assertStringNotContainsString('Tambah Peralatan', $sidebar);
+        $this->assertStringNotContainsString('Profil Saya', $sidebar);
+        $this->assertStringContainsString('Profil Saya', $html); // tetap ada di dropdown header
+    }
+
+    public function test_guest_cannot_add_category(): void
+    {
+        $this->post('/categories', ['name' => 'Anon'])->assertRedirect(route('login'));
+        $this->assertDatabaseMissing('categories', ['name' => 'Anon']);
+    }
 }

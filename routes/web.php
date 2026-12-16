@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\EquipmentController;
 use App\Http\Controllers\ProfileController;
@@ -25,9 +26,11 @@ Route::middleware('auth')->group(function () {
     Route::get('/api/equipment', [EquipmentController::class, 'list'])->name('api.equipment');
 
     Route::get('/equipment', [EquipmentController::class, 'index'])->name('equipment.index');
+    Route::get('/categories', [CategoryController::class, 'index'])->name('categories.index');
 
     // Hanya admin (dibatasi di backend)
     Route::middleware('admin')->group(function () {
+        Route::post('/categories', [CategoryController::class, 'store'])->name('categories.store');
         Route::get('/equipment/create', [EquipmentController::class, 'create'])->name('equipment.create');
         Route::post('/equipment', [EquipmentController::class, 'store'])->name('equipment.store');
         Route::get('/equipment/{equipment}/edit', [EquipmentController::class, 'edit'])->name('equipment.edit');

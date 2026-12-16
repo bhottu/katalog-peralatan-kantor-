@@ -49,11 +49,14 @@ curl -b c.txt -H "Accept: application/json" http://127.0.0.1:8000/api/equipment
 Atau cukup login di browser lalu buka http://127.0.0.1:8000/api/equipment. Halaman daftar memuat datanya lewat `fetch()` ke endpoint ini.
 
 ## Tes otomatis
-Memakai SQLite in-memory (tidak menyentuh database MySQL).
+Tes memakai database MySQL/MariaDB terpisah (`katalog_peralatan_test`) agar data utama aman, karena `RefreshDatabase` mengosongkan database tes.
+```sql
+CREATE DATABASE katalog_peralatan_test CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+```
 ```bash
 php artisan test
 ```
-Tes: viewer tidak bisa ubah data (403), kode duplikat ditolak, ubah data tanpa ganti kode berhasil, plus API butuh autentikasi.
+Tes: viewer tidak bisa ubah data (403), kode duplikat ditolak, ubah data tanpa ganti kode berhasil, API butuh autentikasi, serta manajemen kategori (admin tambah, viewer ditolak 403, nama kosong/duplikat ditolak).
 
 ## Catatan desain
 - Validasi unik kode: `Rule::unique(...)->ignore($equipment->id)` agar update tanpa ganti kode lolos.

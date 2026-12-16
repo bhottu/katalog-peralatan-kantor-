@@ -6,12 +6,9 @@
     $isAdmin = $user->role === 'admin';
     $nav = [
         ['route' => 'dashboard', 'icon' => 'layout-dashboard', 'label' => 'Dashboard', 'match' => 'dashboard'],
-        ['route' => 'equipment.index', 'icon' => 'package', 'label' => 'Daftar Peralatan', 'match' => 'equipment.index'],
+        ['route' => 'equipment.index', 'icon' => 'package', 'label' => 'Daftar Peralatan', 'match' => 'equipment.*'],
     ];
-    if ($isAdmin) {
-        $nav[] = ['route' => 'equipment.create', 'icon' => 'plus', 'label' => 'Tambah Peralatan', 'match' => 'equipment.create'];
-    }
-    $nav[] = ['route' => 'profile.index', 'icon' => 'user', 'label' => 'Profil Saya', 'match' => 'profile.*'];
+    $nav[] = ['route' => 'categories.index', 'icon' => 'layers', 'label' => 'Kategori', 'match' => 'categories.*'];
     $nav[] = ['route' => 'settings.index', 'icon' => 'settings', 'label' => 'Pengaturan', 'match' => 'settings.*'];
     $roleLabel = $isAdmin ? 'Administrator' : 'Viewer';
 @endphp
@@ -105,9 +102,9 @@
                 <x-ui.icon name="shield-check" class="w-3.5 h-3.5" />
                 <span>Peran: <span class="text-[#A3A3A3]">{{ $roleLabel }}</span></span>
             </div>
-            <form method="POST" action="{{ route('logout') }}" class="px-4 pt-2 border-t border-[#242424]">
+            <form method="POST" action="{{ route('logout') }}" class="px-4 pt-3 border-t border-[#242424]">
                 @csrf
-                <button type="submit" class="w-full flex items-center gap-2.5 py-1.5 text-[12px] text-[#A3A3A3] hover:text-[#E85B64] transition cursor-pointer">
+                <button type="submit" class="w-full flex items-center justify-center gap-2.5 px-3 py-2 text-[12.5px] font-medium text-white bg-[#E85B64] border border-[#E85B64] rounded-[2px] hover:bg-[#D14A53] hover:border-[#D14A53] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E85B64]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#171717] transition cursor-pointer">
                     <x-ui.icon name="log-out" class="w-4 h-4" /><span>Keluar</span>
                 </button>
             </form>
