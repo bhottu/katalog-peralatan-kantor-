@@ -1,6 +1,21 @@
 # Katalog Peralatan Kantor (Tes Programmer Laravel)
 
-Laravel 11 + MySQL/MariaDB. Login 2 peran (admin / viewer), CRUD peralatan, REST API JSON (session auth), tampilan Bootstrap 5 responsif.
+Laravel 11 + MySQL/MariaDB. Login 2 peran (admin / viewer), CRUD peralatan, manajemen kategori, REST API JSON (session auth), tema Dark/Light Mode, dan tampilan responsif.
+
+## Video Demo
+
+[![Tonton Video Demo Katalog Peralatan](docs/demo-thumbnail.png)](docs/katalog-peralatan-demo.mp4)
+
+- **File video:** [docs/katalog-peralatan-demo.mp4](docs/katalog-peralatan-demo.mp4) (`1920×1080`, `30 FPS`, durasi `02:56`, narasi & subtitle Bahasa Indonesia)
+- **Alur yang didemonstrasikan:**
+  - `00:00` — Pembukaan & pratinjau langsung dashboard
+  - `00:12` — Autentikasi & login peran Admin
+  - `00:26` — Dashboard, navigasi sidebar, dan menu akun
+  - `00:46` — CRUD peralatan, `GET /api/equipment`, validasi kode duplikat, edit, dan konfirmasi hapus
+  - `01:22` — Manajemen kategori & validasi input kosong/duplikat
+  - `01:37` — Profil Saya, Pengaturan, dan perpindahan Mode Terang/Gelap
+  - `01:55` — Logout, login Viewer (read-only), dan bukti penolakan backend `403 Forbidden`
+  - `02:35` — Ringkasan arsitektur & hasil pengujian otomatis
 
 ## Instalasi
 Prasyarat: PHP >= 8.2 (ext: pdo_mysql, mbstring, openssl, fileinfo), Composer, MySQL/MariaDB. Bootstrap dimuat via CDN (perlu internet).
